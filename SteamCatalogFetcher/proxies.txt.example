@@ -1,0 +1,12 @@
+# Steam Catalog Fetcher - Proxy List Example
+# Format: host:port or host:port:username:password
+# Lines starting with # are ignored
+
+# Free proxy examples (these may not work, just for reference)
+# 127.0.0.1:8080
+# 192.168.1.100:3128
+# us.proxysite.com:8080:myuser:mypass
+
+# Common proxy ports
+# 80, 8080, 3128, 8000, 1080 are typical HTTP proxy ports
+# 1080, 9050 are typical SOCKS proxy ports
