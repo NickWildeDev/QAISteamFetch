@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: steam_catalog_db
+    environment:
+      POSTGRES_DB: steam_catalog
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./001_init.sql:/docker-entrypoint-initdb.d/001_init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - steam_network
+
+  steam-catalog-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: steam_catalog_worker
+    environment:
+      - DOTNET_ENVIRONMENT=Production
+      - ConnectionStrings__Postgres=Host=postgres;Port=5432;Database=steam_catalog;Username=postgres;Password=postgres
+      - SteamApi__RequestDelayMs=200
+      - SteamApi__BatchSize=20
+      - Proxy__Enabled=false
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./logs:/app/logs
+      - ./proxies.txt:/app/proxies.txt:ro
+    networks:
+      - steam_network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+
+networks:
+  steam_network:
+    driver: bridge
