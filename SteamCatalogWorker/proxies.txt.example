@@ -1,0 +1,22 @@
+# Steam Catalog Worker - Proxy List
+# Format: host:port or host:port:username:password
+# Protocol prefix is optional (http://, https://, socks4://, socks5://)
+# Lines starting with # are comments
+
+# Example proxies (replace with your own):
+# 192.168.1.100:8080
+# 192.168.1.101:8080:myuser:mypassword
+# http://proxy.example.com:3128
+# socks5://192.168.1.102:1080:user:pass
+
+# Free public proxy sources (note: these change frequently and may not be reliable):
+# You can get free proxies from:
+# - https://www.proxy-list.download/
+# - https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/http.txt
+# - https://api.proxyscrape.com/v2/?request=get&protocol=http&timeout=10000
+# 
+# IMPORTANT: Free proxies are often unreliable. For production use, consider:
+# - Bright Data (https://brightdata.com/)
+# - Smartproxy (https://smartproxy.com/)
+# - Oxylabs (https://oxylabs.io/)
+# - IPRoyal (https://iproyal.com/)

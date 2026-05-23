@@ -1,0 +1,80 @@
+```
+# Build results
+**/bin/
+**/obj/
+**/out/
+
+# User-specific files
+.vs/
+.vscode/
+*.userprefs
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Environment specific files
+.env
+.env.local
+*.env.*
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Log files
+*.log
+
+# Dependency directories
+node_modules/
+packages/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+
+# Compressed files
+*.zip
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+*.7z
+*.rar
+*.gz
+*.bz2
+*.xz
+*.zst
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Processed data files
+data/*.json
+data/*.csv
+data/*.xml
+
+# Cache directories
+.nuget/
+.packages/
+coverage/
+htmlcov/
+*.coverage
+
+# Docker
+.dockerenv
+!Dockerfile
+!docker-compose.yml
+
+# Configuration that might contain secrets
+config/secrets.*
+credentials.json
+```
